@@ -2,6 +2,8 @@ plugins {
     id 'java'
     id 'org.springframework.boot' version '4.2.0'
     id 'io.spring.dependency-management' version '1.1.7'
+    id 'jacoco'
+    id "org.sonarqube" version "7.6.0.18749"
 }
 
 group = 'com.university.socialnetwork'
@@ -45,4 +47,20 @@ dependencies {
 
 tasks.named('test') {
     useJUnitPlatform()
+}
+
+jacocoTestReport {
+    dependsOn test
+    reports {
+        xml.required = true
+        html.required = true
+    }
+}
+
+sonar {
+    properties {
+        property "sonar.projectKey", "socialnetwork"
+        property "sonar.projectName", "socialnetwork"
+        property "sonar.host.url", "http://localhost:9000"
+    }
 }
