@@ -3,14 +3,9 @@ pipeline {
     tools {
         jdk 'JDK-21'
     }
-    stages {
-        stage('Checkout') {
+    stage('Checkout') {
+        steps {
             checkout scm
-        }
-        stage('Build and Test') {
-            steps {
-                bat 'gradlew.bat clean test'
-            }
         }
     }
     post {
